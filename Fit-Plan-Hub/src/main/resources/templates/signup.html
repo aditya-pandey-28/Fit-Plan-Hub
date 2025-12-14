@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Join the Squad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; }
+        h1, h2, h3, button { font-family: 'Oswald', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-900 flex items-center justify-center h-screen relative">
+
+<div class="absolute -bottom-[10%] -left-[10%] w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px]"></div>
+
+<div class="relative z-10 bg-slate-800/40 backdrop-blur-md border border-white/5 p-10 rounded-2xl shadow-2xl w-[400px]">
+    <h1 class="text-4xl font-bold mb-6 text-center text-white italic">CREATE <span class="text-lime-400">PROFILE</span></h1>
+
+    <form action="/signup" method="post" class="flex flex-col gap-4">
+        <input type="text" name="name" placeholder="FULL NAME" class="bg-slate-900/50 text-white border border-slate-700 p-3 rounded focus:border-lime-500 outline-none font-bold" required>
+        <input type="email" name="email" placeholder="EMAIL" class="bg-slate-900/50 text-white border border-slate-700 p-3 rounded focus:border-lime-500 outline-none font-bold" required>
+        <input type="password" name="password" placeholder="PASSWORD" class="bg-slate-900/50 text-white border border-slate-700 p-3 rounded focus:border-lime-500 outline-none font-bold" required>
+
+        <div class="bg-slate-900/50 p-3 rounded border border-slate-700">
+            <label class="text-xs text-lime-400 block mb-1 uppercase font-bold tracking-wider">Select Role</label>
+            <select name="role" class="w-full bg-transparent text-white outline-none font-bold cursor-pointer">
+                <option value="USER" class="text-black">Athlete (Buyer)</option>
+                <option value="TRAINER" class="text-black">Trainer (Seller)</option>
+            </select>
+        </div>
+
+        <button type="submit" class="w-full bg-white hover:bg-gray-200 text-slate-900 py-3 rounded font-bold text-lg uppercase tracking-wider mt-2 transition">
+            Start Training
+        </button>
+    </form>
+    <a href="/login" class="block text-center mt-6 text-slate-500 text-sm hover:text-white transition uppercase font-bold">Back to Login</a>
+</div>
+</body>
+</html>
